@@ -1,0 +1,62 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam style strictuml
+
+
+abstract class Person {
+  - firstName : String
+  - lastName : String
+  - email : String
+  + getFullName() : String
+  + getEmail() : String
+  + setEmail(email : String) : void
+}
+
+class Student {
+  - studentId : String
+  - enrollments : List<Enrollment>
+  + getStudentId() : String
+  + getEnrollments() : List<Enrollment>
+  + getRegisteredCourseCount() : int
+  + calculateGpa() : double
+}
+class Course {
+  - courseCode : String
+  - title : String
+  - credits : int
+  + getCourseCode() : String
+  + getTitle() : String
+  + getCredits() : int
+}
+class Enrollment {
+  - student : Student
+  - course : Course
+  - grade : Grade
+  + getStudent() : Student
+  + getCourse() : Course
+  + getGrade() : Grade
+  + setGrade(grade : Grade) : void
+}
+class Grade <<enumeration>> {
+  A, A_MINUS, B_PLUS, B, B_MINUS
+  C_PLUS, C, C_MINUS, D_PLUS, D, F
+  - gradePoints : double
+  + getGradePoints() : double
+}
+class StudentRegistry {
+  - students : Map<String, Student>
+  - courses : Map<String, Course>
+  + addStudent(student : Student) : void
+  + addCourse(course : Course) : void
+  + findStudent(studentId : String) : Student
+  + findCourse(courseCode : String) : Course
+  + enroll(studentId : String, courseCode : String) : Enrollment
+  + withdraw(studentId : String, courseCode : String) : boolean
+}
+Person <|-- Student
+Student "1" -- "0..*" Enrollment : registers
+Course "1" -- "0..*" Enrollment : includes
+StudentRegistry "1" o-- "0..*" Student : stores
+StudentRegistry "1" o-- "0..*" Course : stores
+Enrollment --> Grade : receives
+@enduml
