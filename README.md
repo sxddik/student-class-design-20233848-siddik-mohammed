@@ -1,89 +1,142 @@
-# Student Class Design — Java Implementation
+# Student Class Design and Management System
 
 **Student:** Siddik Mohammed Siddik  
-**Student number:** 20233848  
-**Language:** Java 17  
+**Student Number:** 20233848  
+**Programming Language:** Java 17
 
-## Overview
+## About This Project
 
-This project is a Java implementation of a student class design. It models students, courses and the registration relationship between them, then demonstrates the classes working together in a small runnable example.
+This project is based on the Student Class Design assignment. It was developed using Java and object-oriented programming concepts.
 
-The main idea is to keep each class responsible for its own data and behavior. `Person` contains details shared by people, `Student` extends it with a student ID and registrations, `Course` describes a course, and `Enrollment` represents a student's registration in a course. `StudentRegistry` is the place that keeps the records and coordinates registration and withdrawal.
+The project started with the implementation of different classes, including Student, Person, Course, Enrollment and Grade.
 
-## Class structure
+The practical work was then extended by developing a simple API using HTTP methods. For the final project, a graphical user interface (GUI) was added to make the student management system easier to use.
 
-| Class | Responsibility |
+## Main Features
+
+### 1. Student Class Implementation
+
+The original implementation includes:
+
+- Person class for common personal information.
+- Student class for student details and course registrations.
+- Course class for course information.
+- Enrollment class for student course registrations.
+- Grade class for grade information and GPA calculations.
+- StudentRegistry class for managing student and course records.
+
+### 2. Student API
+
+A simple HTTP API was developed using Java.
+
+The API supports four HTTP methods:
+
+| Method | Description |
 |---|---|
-| `Person` | Shared name and email information; base class for a student. |
-| `Student` | Student ID, course registrations, and GPA calculation. |
-| `Course` | Course code, title, and credit value. |
-| `Enrollment` | Connects a student to a course and stores an optional grade. |
-| `Grade` | Grade options and their GPA point values. |
-| `StudentRegistry` | Stores students and courses, checks registration, and handles withdrawals. |
-| `Main` | Runs a sample scenario to demonstrate the code. |
+| GET | View student records |
+| POST | Add a new student |
+| PUT | Update student information |
+| DELETE | Remove a student |
 
-A PlantUML version of the class diagram is available in [`docs/student-class-diagram.puml`](docs/student-class-diagram.puml).
+The API runs locally on port 8080.
 
-## Features demonstrated
+### 3. Graphical User Interface
 
-- Creating and registering students and courses
-- Preventing duplicate student IDs and course codes
-- Enrolling a student in a course
-- Preventing duplicate enrollment in the same course
-- Withdrawing from a course
-- Assigning grades and calculating a credit-weighted GPA
-- Basic input validation and encapsulation
+A simple GUI was developed using Java Swing.
 
-## Run the project
+The interface allows users to:
 
-You need a Java 17 (or newer) JDK installed.
+- Add new students.
+- View registered students.
+- Update a student's email address.
+- Delete student records.
+- Refresh the student list.
 
-From the project root, compile:
+The GUI communicates with the Student API through HTTP requests.
 
+## Technologies Used
+
+- Java 17
+- Object-Oriented Programming
+- Java Swing
+- Java HTTP Server
+- HTTP methods (GET, POST, PUT and DELETE)
+- Git and GitHub
+
+## How to Run the Project
+
+Make sure Java 17 or newer is installed.
+
+### Step 1: Compile the project
+
+Open a terminal in the project folder and run:
 
 ```bash
-javac -d out src/main/java/com/siddik/studentmanagement/*.java
+javac --add-modules jdk.httpserver -d out src/main/java/com/siddik/studentmanagement/*.java
 ```
 
-Run the sample:
+### Step 2: Start the API
 
+Run:
 
 ```bash
-java -cp out com.siddik.studentmanagement.Main
+java --add-modules jdk.httpserver -cp out com.siddik.studentmanagement.StudentApiServer
 ```
 
-## Example output
+The API will be available at:
 
-```text
-STUDENT PROFILE
-Name: Siddik Mohammed Siddik
-Student ID: 20233848
-Email: siddik@example.com
+`http://localhost:8080/students`
 
-COURSE REGISTRATIONS
-- SE101 - Introduction to Programming (4 credits) | Grade: A_MINUS
-- SE202 - Database Systems (3 credits) | Grade: B_PLUS
+Keep this terminal open.
 
-GPA (4.0 scale): 3.53
+### Step 3: Start the GUI
+
+Open another terminal in the same project folder and run:
+
+```bash
+java --add-modules jdk.httpserver -cp out com.siddik.studentmanagement.StudentManagementGUI
 ```
 
-## Project layout
+The Student Management System window should open.
+
+## Testing the API
+
+The following operations can be tested:
+
+- GET: `http://localhost:8080/students`
+- POST: Add a student using the GUI.
+- PUT: Select a student and update their email.
+- DELETE: Select a student and delete their record.
+
+## Project Structure
 
 ```text
-student-class-design-siddik-20233848/
+student-class-design/
 ├── docs/
 │   └── student-class-diagram.puml
-├── src/main/java/com/siddik/studentmanagement/
-│   ├── Person.java
-│   ├── Student.java
-│   ├── Course.java
-│   ├── Enrollment.java
-│   ├── Grade.java
-│   ├── StudentRegistry.java
-│   └── Main.java
+├── src/
+│   └── main/
+│       └── java/
+│           └── com/siddik/studentmanagement/
+│               ├── Person.java
+│               ├── Student.java
+│               ├── Course.java
+│               ├── Enrollment.java
+│               ├── Grade.java
+│               ├── StudentRegistry.java
+│               ├── Main.java
+│               ├── StudentApiServer.java
+│               └── StudentManagementGUI.java
+├── .gitignore
 └── README.md
 ```
 
 ## Notes
 
-This is a compact learning project intended to show the mapping from classes and relationships to Java code. The example records and grades in `Main` are sample data, not real academic records.
+This project was developed as a learning exercise to understand object-oriented programming, API development and graphical user interfaces in Java.
+
+The API currently stores student records in memory. This means records are not permanently saved when the server is restarted.
+
+The project can be improved in the future by adding database storage, more student information and additional features.
+
+Thank you for taking the time to review my project.
