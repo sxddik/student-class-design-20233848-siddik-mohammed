@@ -57,4 +57,7 @@ public class StudentRegistry {
         }
         return match != null && student.removeEnrollment(match);
     }
+    public boolean removeStudent(String studentId) {
+    return students.remove(studentId) != null;
+}
 }
